@@ -4,16 +4,18 @@ import { PortfolioPreview } from '@/components/home/PortfolioPreview';
 import { ServicesPreview } from '@/components/home/ServicesPreview';
 import { TestimonialPreview } from '@/components/home/TestimonialPreview';
 import { FinalCTA } from '@/components/home/FinalCTA';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function Home() {
+  usePageTitle();
   return (
-    <>
+    <main>
       <Hero />
       <Intro />
       <PortfolioPreview />
       <ServicesPreview />
       <TestimonialPreview />
       <FinalCTA />
-    </>
+    </main>
   );
 }

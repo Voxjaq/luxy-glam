@@ -1,15 +1,17 @@
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { SITE } from '@/constants/site';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function TermsAndConditions() {
+  usePageTitle('Terms & Conditions');
   return (
     <main className="bg-ivory pb-24 pt-12">
       <Container>
         <article className="mx-auto max-w-3xl">
           <Heading level={1}>Terms & Conditions</Heading>
           <p className="mt-2 text-sm text-espresso/55">
-            Last updated: {new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+            Last updated: 24 December 2026
           </p>
 
           <div className="mt-10 space-y-8 text-body leading-relaxed text-espresso/85">
@@ -133,10 +135,8 @@ export default function TermsAndConditions() {
                 Questions about these Terms may be directed to:
                 <br />
                 {SITE.businessName}
-                <br />
-                Email: {SITE.email}
-                <br />
-                Phone: {SITE.phone}
+                {SITE.email && <><br />Email: {SITE.email}</>}
+                {SITE.phone && <><br />Phone: {SITE.phone}</>}
               </p>
               <p className="mt-4 text-sm text-espresso/55">
                 These terms have not been legally reviewed. [TO BE CONFIRMED BY BUSINESS]

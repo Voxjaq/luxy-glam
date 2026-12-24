@@ -1,37 +1,28 @@
-import { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { EnquiryForm } from '@/components/contact/EnquiryForm';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
-import { Input } from '@/components/shared/Input';
-import { Textarea } from '@/components/shared/Textarea';
-import { Select } from '@/components/shared/Select';
-import { Button } from '@/components/shared/Button';
-import { SITE } from '@/constants/site';
+import { INSTAGRAM_HANDLE, SITE, WHATSAPP_URL } from '@/constants/site';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
-const SERVICE_OPTIONS = [
-  { value: 'Bridal Makeup', label: 'Bridal Makeup' },
-  { value: 'Soft Glam', label: 'Soft Glam' },
-  { value: 'Full Glam', label: 'Full Glam' },
-  { value: 'Traditional & Cultural', label: 'Traditional & Cultural' },
-  { value: 'Photoshoot & Editorial', label: 'Photoshoot & Editorial' },
-  { value: 'Special Occasions', label: 'Special Occasions' },
-  { value: 'Other', label: 'Other / Not sure yet' },
-];
+function Detail({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="text-xs font-medium uppercase tracking-wider text-espresso/60">{label}</dt>
+      <dd className="mt-1 text-body text-espresso">{children}</dd>
+    </div>
+  );
+}
+
+const link = 'inline-block py-1 underline decoration-bronze/50 underline-offset-4 hover:decoration-bronze';
 
 export default function Contact() {
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-
-  const whatsappUrl = `https://wa.me/${SITE.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-    'Hello Luxy Glam, I would like to enquire about a makeup appointment.'
-  )}`;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Phase 5 will wire this to the Supabase Edge Function.
-    // For now we show a clear success message after a short delay.
-    setStatus('submitting');
-    setTimeout(() => setStatus('success'), 800);
-  };
+  usePageTitle('Contact');
+  const [params] = useSearchParams();
+  const hasDetails = Boolean(
+    WHATSAPP_URL || SITE.phone || SITE.email || SITE.instagram || SITE.location
+  );
 
   return (
     <main className="bg-ivory pb-24 pt-12">
@@ -43,126 +34,42 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-12 lg:grid-cols-5">
-          {/* Contact details */}
-          <div className="lg:col-span-2">
-            <h2 className="font-heading text-h4 text-espresso">Get in touch</h2>
-            <ul className="mt-6 space-y-4 text-sm text-espresso/80">
-              <li>
-                <span className="block text-xs font-medium uppercase tracking-wider text-espresso/50">
-                  WhatsApp
-                </span>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-2 text-espresso hover:text-bronze"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Message us on WhatsApp
-                </a>
-              </li>
-              <li>
-                <span className="block text-xs font-medium uppercase tracking-wider text-espresso/50">
-                  Phone
-                </span>
-                <a href={`tel:${SITE.phone}`} className="mt-1 block hover:text-bronze">
-                  {SITE.phone}
-                </a>
-              </li>
-              <li>
-                <span className="block text-xs font-medium uppercase tracking-wider text-espresso/50">
-                  Email
-                </span>
-                <a href={`mailto:${SITE.email}`} className="mt-1 block hover:text-bronze">
-                  {SITE.email}
-                </a>
-              </li>
-              <li>
-                <span className="block text-xs font-medium uppercase tracking-wider text-espresso/50">
-                  Instagram
-                </span>
-                <a
-                  href={SITE.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 block hover:text-bronze"
-                >
-                  @luxyglam
-                </a>
-              </li>
-            </ul>
-            <p className="mt-8 text-xs leading-relaxed text-espresso/50">
-              Contact details shown above are placeholders. Replace them with
-              the final business numbers and handles before going live.
-            </p>
-          </div>
+        <div className={hasDetails ? 'mx-auto mt-14 grid max-w-5xl gap-12 lg:grid-cols-5' : 'mx-auto mt-14 max-w-2xl'}>
+          {hasDetails && (
+            <div className="lg:col-span-2">
+              <h2 className="font-heading text-h4 text-espresso">Get in touch</h2>
+              <dl className="mt-6 space-y-4">
+                {WHATSAPP_URL && (
+                  <Detail label="WhatsApp">
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                      Message us on WhatsApp
+                    </a>
+                  </Detail>
+                )}
+                {SITE.phone && (
+                  <Detail label="Phone">
+                    <a href={`tel:${SITE.phone}`} className={link}>{SITE.phone}</a>
+                  </Detail>
+                )}
+                {SITE.email && (
+                  <Detail label="Email">
+                    <a href={`mailto:${SITE.email}`} className={link}>{SITE.email}</a>
+                  </Detail>
+                )}
+                {SITE.instagram && (
+                  <Detail label="Instagram">
+                    <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={link}>
+                      {INSTAGRAM_HANDLE}
+                    </a>
+                  </Detail>
+                )}
+                {SITE.location && <Detail label="Location">{SITE.location}</Detail>}
+              </dl>
+            </div>
+          )}
 
-          {/* Enquiry form */}
           <div className="lg:col-span-3">
-            {status === 'success' ? (
-              <div className="border border-bronze/30 bg-nude/30 px-8 py-12 text-center">
-                <p className="font-heading text-h3 text-espresso">Thank you</p>
-                <p className="mt-3 text-body text-espresso/75">
-                  Your enquiry has been received. We’ll be in touch shortly.
-                </p>
-                <p className="mt-2 text-sm text-espresso/55">
-                  This does not confirm an appointment.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                <Input
-                  id="fullName"
-                  label="Full name"
-                  required
-                  placeholder="Your full name"
-                />
-                <Input
-                  id="email"
-                  label="Email"
-                  type="email"
-                  required
-                  placeholder="you@example.com"
-                />
-                <Input
-                  id="phone"
-                  label="Phone"
-                  type="tel"
-                  required
-                  placeholder="+233..."
-                />
-                <Select
-                  id="service"
-                  label="Service of interest"
-                  options={SERVICE_OPTIONS}
-                  placeholder="Select a service"
-                />
-                <Input
-                  id="eventDate"
-                  label="Event date (optional)"
-                  type="date"
-                />
-                <Textarea
-                  id="message"
-                  label="Message"
-                  required
-                  placeholder="Tell us a little about the occasion and any preferences..."
-                  rows={5}
-                />
-                {/* Honeypot */}
-                <div className="absolute left-[-9999px]" aria-hidden="true">
-                  <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-                </div>
-                <Button
-                  type="submit"
-                  disabled={status === 'submitting'}
-                  className="w-full sm:w-auto"
-                >
-                  {status === 'submitting' ? 'Sending…' : 'Send Enquiry'}
-                </Button>
-              </form>
-            )}
+            <EnquiryForm initialService={params.get('service')} />
           </div>
         </div>
       </Container>

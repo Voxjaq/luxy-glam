@@ -2,39 +2,7 @@ import { Link } from 'react-router-dom';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { ROUTES } from '@/constants/routes';
-
-const SERVICES = [
-  {
-    name: 'Bridal Makeup',
-    description:
-      'Timeless, camera-ready looks designed for your wedding day and the celebrations that surround it.',
-  },
-  {
-    name: 'Soft Glam',
-    description:
-      'Effortless, luminous makeup that enhances your natural features for daytime events and intimate gatherings.',
-  },
-  {
-    name: 'Full Glam',
-    description:
-      'Bold, polished and statement-making looks for evenings, parties and special nights out.',
-  },
-  {
-    name: 'Traditional & Cultural',
-    description:
-      'Makeup that honours cultural heritage while remaining refined and modern.',
-  },
-  {
-    name: 'Photoshoot & Editorial',
-    description:
-      'Creative, high-definition makeup tailored for studio and outdoor photography.',
-  },
-  {
-    name: 'Special Occasions',
-    description:
-      'Custom looks for birthdays, engagements, graduations and every moment in between.',
-  },
-];
+import { SERVICES } from '@/constants/services';
 
 export function ServicesPreview() {
   return (
@@ -58,7 +26,7 @@ export function ServicesPreview() {
                 {service.name}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-espresso/70">
-                {service.description}
+                {service.summary}
               </p>
               <p className="mt-4 text-xs font-medium uppercase tracking-wider text-bronze">
                 Contact us for pricing

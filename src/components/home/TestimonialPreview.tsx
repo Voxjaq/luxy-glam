@@ -1,32 +1,29 @@
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
+import { TestimonialCard } from '@/components/testimonials/TestimonialCard';
 import { ROUTES } from '@/constants/routes';
+import { useAsync } from '@/hooks/useAsync';
+import { getTestimonials } from '@/lib/publicApi';
 
-/**
- * Only published + permission_granted testimonials will appear here
- * once Supabase is connected. For now we show a refined empty state.
- */
+/** Up to three published reviews. Hidden until there is at least one. */
 export function TestimonialPreview() {
+  const { data } = useAsync(getTestimonials);
+  if (!data?.length) return null;
+
   return (
     <section className="bg-nude/30 py-20 md:py-28">
       <Container>
         <div className="mb-10 text-center">
           <Heading level={2}>Kind Words from Our Clients.</Heading>
-          <p className="mx-auto mt-3 max-w-md text-body text-espresso/70">
-            Real experiences from clients who trusted Luxy Glam with their
-            special moments.
-          </p>
         </div>
 
-        {/* Empty state — no fabricated reviews */}
-        <div className="mx-auto max-w-lg border border-espresso/10 bg-ivory px-8 py-12 text-center">
-          <p className="font-heading text-h4 text-espresso/60">
-            Client experiences will appear here soon.
-          </p>
-          <p className="mt-3 text-sm text-espresso/50">
-            We only publish reviews with explicit permission.
-          </p>
+        <div className="flex flex-wrap justify-center gap-6">
+          {data.slice(0, 3).map((t) => (
+            <div key={t.id} className="w-full md:max-w-sm">
+              <TestimonialCard testimonial={t} />
+            </div>
+          ))}
         </div>
 
         <div className="mt-10 text-center">

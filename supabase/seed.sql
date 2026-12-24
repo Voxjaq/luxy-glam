@@ -1,15 +1,6 @@
 -- Seed data for Luxy Glam
 
-INSERT INTO public.site_settings (
-  business_name, phone, whatsapp_number, email, address, instagram_url
-) VALUES (
-  'Luxy Glam',
-  '+233XXXXXXXXX',
-  '+233XXXXXXXXX',
-  'hello@luxyglam.com',
-  '[LOCATION TO BE CONFIRMED]',
-  'https://instagram.com/luxyglam'
-);
+INSERT INTO public.site_settings (business_name) VALUES ('Luxy Glam');
 
 INSERT INTO public.services (name, description, price, published, display_order) VALUES
   ('Bridal Makeup', 'Timeless, camera-ready looks for your wedding day and surrounding celebrations.', NULL, true, 1),

@@ -1,36 +1,33 @@
-# Placeholders — Luxy Glam
+# Needed from Luxy Glam before launch
 
-Business name is set to **Luxy Glam**. The following still require real data from the business before going live.
+The site hides contact details that are not set, so nothing false is shown meanwhile.
 
-## Contact details (currently placeholders)
+## Contact details: `src/constants/site.ts`
 
-| Field | Current value | Action |
-|-------|---------------|--------|
-| Phone | `+233XXXXXXXXX` | Replace with real E.164 number |
-| WhatsApp | `+233XXXXXXXXX` | Replace with real E.164 number |
-| Email | `hello@luxyglam.com` | Confirm or change |
-| Instagram | `https://instagram.com/luxyglam` | Confirm handle |
-| Address / City | `[LOCATION TO BE CONFIRMED]` / Accra | Supply final location |
-| Domain | `https://luxyglam.com` | Point DNS / update when live |
+| Field | Example | Notes |
+|-------|---------|-------|
+| `phone`, `whatsapp` | `+233201234567` | International format |
+| `email` | | Earlier draft had `hello@luxyglam.com`, never confirmed |
+| `instagram` | `https://instagram.com/name` | Earlier draft had `luxyglam`, never confirmed |
+| `location` | `East Legon, Accra` | |
 
-Update in:
-- `src/constants/site.ts`
-- Supabase `site_settings` table (seed + admin later)
-- `index.html` JSON-LD
+## Domain
 
-## Images
+`https://luxyglam.com` is assumed in `public/robots.txt` and `public/sitemap.xml`. Confirm the business owns it, or change both.
 
-| Asset | Status |
-|-------|--------|
-| Hero image | Place at `public/placeholders/hero-makeup.jpg` or update path in `Hero.tsx` |
-| Portfolio images | Uploaded via admin → Supabase Storage |
-| Service / testimonial photos | Optional |
+## Photos
 
-## Legal
+- **Homepage:** save as `public/images/hero.jpg` (about 1600px wide, under 300 KB) and set `heroImage: '/images/hero.jpg'` in `site.ts`.
+- **Portfolio:** add in `/admin/portfolio`. Only publish with the client's permission.
 
-- Privacy Policy & Terms contain `[TO BE CONFIRMED BY BUSINESS]` markers for deposit/cancellation rules and final data-controller identity.
-- Do not claim legal review.
+## Legal pages (must be filled in before launch)
+
+Search for `TO BE CONFIRMED` in:
+- `src/pages/TermsAndConditions.tsx`: how a booking is confirmed, payment and deposit, cancellation
+- `src/pages/PrivacyPolicy.tsx`: who is responsible for clients' data
+
+The Privacy page says the site is hosted on Vercel. Change that if it is hosted elsewhere. Neither page has had a legal review.
 
 ## Pricing
 
-All services display **“Contact us for pricing”**. No prices are invented.
+All services say "Contact us for pricing". No prices are invented.

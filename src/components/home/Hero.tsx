@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ROUTES } from '@/constants/routes';
 import { SITE } from '@/constants/site';
 
@@ -11,28 +10,21 @@ import { SITE } from '@/constants/site';
 export function Hero() {
   return (
     <section className="relative flex min-h-[85vh] w-full items-end overflow-hidden bg-espresso md:min-h-[90vh]">
-      {/* Background image — placeholder path; replace with real hero photo */}
       <div className="absolute inset-0">
-        <img
-          src="/placeholders/hero-makeup.jpg"
-          alt="Professional makeup artistry by Luxy Glam"
-          className="h-full w-full object-cover object-center"
-          onError={(e) => {
-            // Graceful fallback — solid brand colour if image missing
-            (e.target as HTMLImageElement).style.display = 'none';
-          }}
-        />
+        {SITE.heroImage && (
+          <img
+            src={SITE.heroImage}
+            alt="Professional makeup artistry by Luxy Glam"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
         {/* Strong dark gradient so text stays readable */}
         <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/30" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
-        >
+        <div className="rise-in max-w-2xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-bronze">
             {SITE.businessName}
           </p>
@@ -62,7 +54,7 @@ export function Hero() {
               Explore Our Work
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

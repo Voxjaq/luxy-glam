@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { SITE } from '@/constants/site';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function NotFound() {
+  usePageTitle('Page not found');
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-ivory px-4 text-espresso">
       <p className="font-heading text-6xl font-medium text-bronze">404</p>

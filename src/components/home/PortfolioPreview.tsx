@@ -3,22 +3,14 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
+import { PortfolioImage } from '@/components/portfolio/PortfolioImage';
 import { ROUTES } from '@/constants/routes';
+import { useAsync } from '@/hooks/useAsync';
+import { getFeaturedPortfolio } from '@/lib/publicApi';
 
-/**
- * Homepage portfolio preview — horizontal scroll gallery.
- * In Phase 5 this will load published items from Supabase.
- * For now it shows elegant empty / placeholder state.
- */
-const PLACEHOLDER_ITEMS = [
-  { id: '1', title: 'Bridal Soft Glam', category: 'Bridal' },
-  { id: '2', title: 'Evening Full Glam', category: 'Full Glam' },
-  { id: '3', title: 'Traditional Look', category: 'Traditional' },
-  { id: '4', title: 'Photoshoot Editorial', category: 'Photoshoots' },
-  { id: '5', title: 'Special Occasion', category: 'Special Occasions' },
-];
-
+/** Horizontal gallery of published photos, featured ones first. Hidden until there are photos. */
 export function PortfolioPreview() {
+  const { data } = useAsync(getFeaturedPortfolio);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (dir: 'left' | 'right') => {
@@ -29,6 +21,8 @@ export function PortfolioPreview() {
       behavior: 'smooth',
     });
   };
+
+  if (!data?.length) return null;
 
   return (
     <section className="bg-nude/40 py-20 md:py-28">
@@ -57,21 +51,17 @@ export function PortfolioPreview() {
             role="region"
             aria-label="Portfolio preview gallery"
           >
-            {PLACEHOLDER_ITEMS.map((item) => (
-              <div
+            {data.map((item) => (
+              <Link
                 key={item.id}
-                className="group relative aspect-[3/4] w-64 shrink-0 overflow-hidden bg-espresso/10 sm:w-72"
+                to={ROUTES.PORTFOLIO}
+                className="group relative aspect-[3/4] w-64 shrink-0 overflow-hidden bg-nude sm:w-72"
               >
-                {/* Placeholder tile */}
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-nude to-espresso/20">
-                  <span className="text-xs uppercase tracking-widest text-espresso/40">
-                    {item.category}
-                  </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
-                  <p className="text-sm font-medium text-ivory">{item.title}</p>
-                </div>
-              </div>
+                <PortfolioImage item={item} />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 to-transparent p-4 pt-12 text-sm font-medium text-ivory">
+                  {item.title}
+                </span>
+              </Link>
             ))}
           </div>
 

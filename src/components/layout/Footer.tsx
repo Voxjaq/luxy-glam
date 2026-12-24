@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Instagram } from 'lucide-react';
-import { SITE } from '@/constants/site';
+import { SITE, WHATSAPP_URL } from '@/constants/site';
 import { PUBLIC_NAV, ROUTES } from '@/constants/routes';
 
 export function Footer() {
@@ -44,37 +43,38 @@ export function Footer() {
               Contact
             </p>
             <ul className="mt-4 space-y-2 text-sm text-ivory/80">
+              {WHATSAPP_URL && (
+                <li>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+                    WhatsApp
+                  </a>
+                </li>
+              )}
+              {SITE.phone && (
+                <li>
+                  <a href={`tel:${SITE.phone}`} className="hover:text-ivory">
+                    {SITE.phone}
+                  </a>
+                </li>
+              )}
+              {SITE.email && (
+                <li>
+                  <a href={`mailto:${SITE.email}`} className="hover:text-ivory">
+                    {SITE.email}
+                  </a>
+                </li>
+              )}
+              {SITE.instagram && (
+                <li>
+                  <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+                    Instagram
+                  </a>
+                </li>
+              )}
               <li>
-                <a
-                  href={`https://wa.me/${SITE.whatsapp.replace('+', '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-ivory"
-                >
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${SITE.phone}`} className="hover:text-ivory">
-                  {SITE.phone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${SITE.email}`} className="hover:text-ivory">
-                  {SITE.email}
-                </a>
-              </li>
-              <li className="pt-1">
-                <a
-                  href={SITE.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-ivory"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-4 w-4" />
-                  Instagram
-                </a>
+                <Link to={ROUTES.CONTACT} className="hover:text-ivory">
+                  Send an enquiry
+                </Link>
               </li>
             </ul>
           </div>

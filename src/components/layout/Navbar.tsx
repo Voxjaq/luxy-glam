@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { SITE } from '@/constants/site';
 import { PUBLIC_NAV, ROUTES } from '@/constants/routes';
 import { cn } from '@/utils/cn';
@@ -59,15 +58,8 @@ export function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-espresso/5 bg-ivory lg:hidden"
-          >
+          <div className="menu-in border-t border-espresso/5 bg-ivory lg:hidden">
             <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile">
               {PUBLIC_NAV.map((item) => (
                 <NavLink
@@ -92,9 +84,8 @@ export function Navbar() {
                 Book an Appointment
               </Link>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

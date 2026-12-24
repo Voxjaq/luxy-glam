@@ -2,41 +2,11 @@ import { Link } from 'react-router-dom';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { ROUTES } from '@/constants/routes';
-
-const SERVICES = [
-  {
-    name: 'Bridal Makeup',
-    description:
-      'Timeless, camera-ready looks designed for your wedding day and the celebrations that surround it. Includes consultation and trial options.',
-  },
-  {
-    name: 'Soft Glam',
-    description:
-      'Effortless, luminous makeup that enhances your natural features for daytime events, brunch and intimate gatherings.',
-  },
-  {
-    name: 'Full Glam',
-    description:
-      'Bold, polished and statement-making looks for evenings, parties, red-carpet moments and special nights out.',
-  },
-  {
-    name: 'Traditional & Cultural',
-    description:
-      'Makeup that honours cultural heritage while remaining refined and modern — perfect for traditional ceremonies and family celebrations.',
-  },
-  {
-    name: 'Photoshoot & Editorial',
-    description:
-      'Creative, high-definition makeup tailored for studio and outdoor photography, fashion and brand campaigns.',
-  },
-  {
-    name: 'Special Occasions',
-    description:
-      'Custom looks for birthdays, engagements, graduations, anniversaries and every meaningful moment in between.',
-  },
-];
+import { SERVICES } from '@/constants/services';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function Services() {
+  usePageTitle('Services');
   return (
     <main className="bg-ivory pb-24 pt-12">
       <Container>
