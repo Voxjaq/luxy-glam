@@ -6,13 +6,13 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-espresso/10 bg-espresso text-ivory">
+    <footer className="bg-nude/50 text-espresso">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           {/* Brand */}
-          <div className="md:col-span-1 lg:col-span-1">
-            <p className="font-heading text-2xl font-medium">{SITE.businessName}</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivory/70">
+          <div className="col-span-2 lg:col-span-1">
+            <p className="font-heading text-3xl">{SITE.businessName}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-espresso/75">
               Professional makeup artistry for weddings, celebrations and life’s
               most memorable occasions.
             </p>
@@ -20,7 +20,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-ivory/50">
+            <p className="text-sm font-medium">
               Explore
             </p>
             <ul className="mt-4 space-y-2">
@@ -28,7 +28,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className="text-sm text-ivory/80 transition-colors hover:text-ivory"
+                    className="inline-block py-1 text-[0.9375rem] text-espresso/75 transition-colors hover:text-espresso"
                   >
                     {item.label}
                   </Link>
@@ -39,40 +39,40 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-ivory/50">
+            <p className="text-sm font-medium">
               Contact
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-ivory/80">
+            <ul className="mt-4 space-y-2 text-[0.9375rem] text-espresso/75 [&_a]:inline-block [&_a]:py-1">
               {WHATSAPP_URL && (
                 <li>
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-espresso">
                     WhatsApp
                   </a>
                 </li>
               )}
               {SITE.phone && (
                 <li>
-                  <a href={`tel:${SITE.phone}`} className="hover:text-ivory">
+                  <a href={`tel:${SITE.phone}`} className="hover:text-espresso">
                     {SITE.phone}
                   </a>
                 </li>
               )}
               {SITE.email && (
                 <li>
-                  <a href={`mailto:${SITE.email}`} className="hover:text-ivory">
+                  <a href={`mailto:${SITE.email}`} className="hover:text-espresso">
                     {SITE.email}
                   </a>
                 </li>
               )}
               {SITE.instagram && (
                 <li>
-                  <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+                  <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-espresso">
                     Instagram
                   </a>
                 </li>
               )}
               <li>
-                <Link to={ROUTES.CONTACT} className="hover:text-ivory">
+                <Link to={ROUTES.CONTACT} className="hover:text-espresso">
                   Send an enquiry
                 </Link>
               </li>
@@ -81,14 +81,14 @@ export function Footer() {
 
           {/* Legal */}
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-ivory/50">
+            <p className="text-sm font-medium">
               Legal
             </p>
             <ul className="mt-4 space-y-2">
               <li>
                 <Link
                   to={ROUTES.PRIVACY}
-                  className="text-sm text-ivory/80 transition-colors hover:text-ivory"
+                  className="inline-block py-1 text-[0.9375rem] text-espresso/75 transition-colors hover:text-espresso"
                 >
                   Privacy Policy
                 </Link>
@@ -96,7 +96,7 @@ export function Footer() {
               <li>
                 <Link
                   to={ROUTES.TERMS}
-                  className="text-sm text-ivory/80 transition-colors hover:text-ivory"
+                  className="inline-block py-1 text-[0.9375rem] text-espresso/75 transition-colors hover:text-espresso"
                 >
                   Terms & Conditions
                 </Link>
@@ -105,7 +105,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-ivory/10 pt-8 text-center text-sm text-ivory/50">
+        <div className="mt-12 border-t border-espresso/15 pt-8 text-sm text-espresso/75">
           © {year} {SITE.businessName}. All rights reserved.
         </div>
       </div>

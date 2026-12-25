@@ -7,85 +7,70 @@ import { cn } from '@/utils/cn';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-espresso/5 bg-ivory/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
-        {/* Wordmark */}
-        <Link
-          to={ROUTES.HOME}
-          className="font-heading text-xl font-medium tracking-wide text-espresso md:text-2xl"
-        >
-          {SITE.businessName}
-        </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-          {PUBLIC_NAV.map((item) => (
+    <header className="sticky top-0 z-50 border-b border-espresso/10 bg-ivory">
+      <div className="mx-auto grid h-16 max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:h-20 lg:px-8">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          {PUBLIC_NAV.filter((item) => item.href !== ROUTES.HOME && item.href !== ROUTES.CONTACT).map((item) => (
             <NavLink
               key={item.href}
               to={item.href}
               className={({ isActive }) =>
                 cn(
-                  'text-sm font-medium tracking-wide transition-colors',
-                  isActive
-                    ? 'text-espresso'
-                    : 'text-espresso/60 hover:text-espresso'
+                  'py-2 text-[0.9375rem] underline-offset-8 hover:underline',
+                  isActive && 'underline decoration-bronze'
                 )
               }
             >
               {item.label}
             </NavLink>
           ))}
-          <Link
-            to={ROUTES.CONTACT}
-            className="ml-2 inline-flex items-center justify-center bg-bronze px-5 py-2.5 text-sm font-medium text-ivory transition-opacity hover:opacity-90"
-          >
-            Book an Appointment
-          </Link>
         </nav>
-
-        {/* Mobile toggle */}
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center text-espresso lg:hidden"
+          className="-ml-2.5 flex h-11 w-11 items-center justify-center lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+
+        <Link to={ROUTES.HOME} onClick={close} className="whitespace-nowrap font-heading text-2xl tracking-wide lg:text-[1.75rem]">
+          {SITE.businessName}
+        </Link>
+
+        <Link
+          to={ROUTES.CONTACT}
+          onClick={close}
+          className="inline-flex min-h-11 items-center justify-self-end rounded-lg text-[0.9375rem] font-medium lg:bg-espresso lg:px-5 lg:text-ivory lg:hover:bg-espresso/85"
+        >
+          <span className="lg:hidden">Book</span>
+          <span className="hidden lg:inline">Book an appointment</span>
+        </Link>
       </div>
 
-      {/* Mobile menu */}
-        {open && (
-          <div className="menu-in border-t border-espresso/5 bg-ivory lg:hidden">
-            <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile">
-              {PUBLIC_NAV.map((item) => (
-                <NavLink
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      'px-3 py-3 text-base font-medium',
-                      isActive ? 'text-espresso' : 'text-espresso/70'
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <Link
-                to={ROUTES.CONTACT}
-                onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center justify-center bg-bronze px-5 py-3 text-sm font-medium text-ivory"
-              >
-                Book an Appointment
-              </Link>
-            </nav>
-          </div>
-        )}
+      {open && (
+        <nav
+          className="menu-in absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col bg-ivory px-6 pt-6 lg:hidden"
+          aria-label="Mobile"
+        >
+          {PUBLIC_NAV.map((item) => (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              onClick={close}
+              className={({ isActive }) =>
+                cn('border-b border-espresso/10 py-4 font-heading text-3xl', isActive && 'italic')
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

@@ -72,8 +72,10 @@ New accounts are never admins until step 2. If they forget their password, set a
 
 - **Public pages** read published photos and reviews from Supabase with plain `fetch` (`src/lib/publicApi.ts`). The full Supabase library loads only on admin pages, which keeps the public site small.
 - **Enquiries** go to the `submit-enquiry` function. It checks the details, checks Turnstile, allows 5 per hour from one connection, then saves. They appear in `/admin`. No email is sent when one arrives.
-- **Photos** are shrunk to 1600px in the browser before upload, which also removes hidden location data.
-- **Contact details** and the homepage photo are set in `src/constants/site.ts`. Services are in `src/constants/services.ts`. The `services` and `site_settings` tables exist but the site does not read them yet.
+- **Photos** are saved at 1600px and 720px. The browser shrinks them before upload, which also removes hidden location data.
+- **Homepage wall** (`src/components/hero/curvedWall.ts`) is drawn with plain WebGL. It pauses when off screen, has a pause button, and stays still for people who ask for less motion.
+- **Still lifes** in `public/studio` are original 3D renders made with `art/still-lifes.py` (Blender's `bpy` package). They stand in for photos and never show a person.
+- **Contact details** are set in `src/constants/site.ts`. Services are in `src/constants/services.ts`. The `services` and `site_settings` tables exist but the site does not read them yet.
 
 ## Pages
 

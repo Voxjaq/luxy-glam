@@ -9,7 +9,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wider text-espresso/60">{label}</dt>
+      <dt className="text-sm text-espresso/70">{label}</dt>
       <dd className="mt-1 text-body text-espresso">{children}</dd>
     </div>
   );
@@ -20,25 +20,22 @@ const link = 'inline-block py-1 underline decoration-bronze/50 underline-offset-
 export default function Contact() {
   usePageTitle('Contact');
   const [params] = useSearchParams();
-  const hasDetails = Boolean(
-    WHATSAPP_URL || SITE.phone || SITE.email || SITE.instagram || SITE.location
-  );
 
   return (
-    <main className="bg-ivory pb-24 pt-12">
+    <main className="bg-ivory pb-24 pt-12 lg:pt-20">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <Heading level={1}>Contact</Heading>
-          <p className="mt-4 text-body text-espresso/75">
-            Tell us about your occasion and we will be in touch shortly.
-          </p>
-        </div>
-
-        <div className={hasDetails ? 'mx-auto mt-14 grid max-w-5xl gap-12 lg:grid-cols-5' : 'mx-auto mt-14 max-w-2xl'}>
-          {hasDetails && (
-            <div className="lg:col-span-2">
-              <h2 className="font-heading text-h4 text-espresso">Get in touch</h2>
-              <dl className="mt-6 space-y-4">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <Heading level={1}>Tell us about your moment</Heading>
+            <p className="mt-6 max-w-md text-lg text-espresso/80">
+              Send a few details about your occasion and we will be in touch
+              shortly to talk through the look and the date.
+            </p>
+            <p className="mt-4 max-w-md text-espresso/70">
+              An enquiry is not a booking. Every appointment is confirmed with you
+              directly.
+            </p>
+              <dl className="mt-12 space-y-4">
                 {WHATSAPP_URL && (
                   <Detail label="WhatsApp">
                     <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={link}>
@@ -65,10 +62,9 @@ export default function Contact() {
                 )}
                 {SITE.location && <Detail label="Location">{SITE.location}</Detail>}
               </dl>
-            </div>
-          )}
+          </div>
 
-          <div className="lg:col-span-3">
+          <div className="rounded-2xl bg-nude/50 p-5 sm:p-8 lg:p-10">
             <EnquiryForm initialService={params.get('service')} />
           </div>
         </div>

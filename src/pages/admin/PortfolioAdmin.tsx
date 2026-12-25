@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/skeletons/Skeleton';
 import { PORTFOLIO_CATEGORIES } from '@/constants/categories';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { PORTFOLIO_BUCKET, portfolioImageUrl } from '@/lib/publicApi';
+import { PORTFOLIO_BUCKET, portfolioImageUrl, smallImagePath } from '@/lib/publicApi';
 import { resizeImage } from '@/lib/resizeImage';
 import { db, removeImage } from '@/lib/supabase';
 import type { PortfolioItem } from '@/lib/types';
@@ -51,18 +51,23 @@ function PhotoForm({ item, firstOrder, onDone, onCancel }: PhotoFormProps) {
     let newPath: string | null = null;
     try {
       if (file.size > 0) {
-        const photo = await resizeImage(file).catch(() => null);
-        if (!photo) {
+        const sizes = await Promise.all([resizeImage(file, 1600), resizeImage(file, 720)]).catch(
+          () => null
+        );
+        if (!sizes) {
           setError('This photo could not be opened. Please use a JPG or PNG.');
           setBusy(false);
           return;
         }
         const path = `${crypto.randomUUID()}.jpg`;
-        const upload = await db()
-          .storage.from(PORTFOLIO_BUCKET)
-          .upload(path, photo, { contentType: 'image/jpeg', cacheControl: '31536000' });
-        if (upload.error) throw upload.error;
-        newPath = path;
+        newPath = path; // set first, so a half-finished upload is cleaned up below
+        const bucket = db().storage.from(PORTFOLIO_BUCKET);
+        const options = { contentType: 'image/jpeg', cacheControl: '31536000' };
+        const uploads = await Promise.all([
+          bucket.upload(path, sizes[0], options),
+          bucket.upload(smallImagePath(path), sizes[1], options),
+        ]);
+        for (const { error } of uploads) if (error) throw error;
       }
 
       const values = {
@@ -111,7 +116,7 @@ function PhotoForm({ item, firstOrder, onDone, onCancel }: PhotoFormProps) {
       <Textarea id="description" name="description" label="Description (optional)" maxLength={300} rows={3} defaultValue={item?.description ?? ''} />
       <div>
         <Checkbox name="published" label="Show on the website (only with the client’s permission)" defaultChecked={item?.published} />
-        <Checkbox name="featured" label="Show first on the homepage" defaultChecked={item?.featured} />
+        <Checkbox name="featured" label="Show first on the homepage and in its moving photo wall" defaultChecked={item?.featured} />
       </div>
       <FormError message={error} />
       <div className="flex gap-2">
@@ -189,7 +194,7 @@ export default function PortfolioAdmin() {
           {data.map((item, i) => (
             <li key={item.id} className="flex gap-4 border border-espresso/15 p-3">
               <img
-                src={portfolioImageUrl(item.image_path)}
+                src={portfolioImageUrl(item.image_path, 'small')}
                 alt=""
                 loading="lazy"
                 className="h-32 w-24 shrink-0 bg-nude object-cover"

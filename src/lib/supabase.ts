@@ -1,6 +1,6 @@
 /** Full Supabase client. Import this from admin code only (see publicApi.ts). */
 import { createClient } from '@supabase/supabase-js';
-import { PORTFOLIO_BUCKET, SUPABASE_KEY, SUPABASE_URL } from './publicApi';
+import { PORTFOLIO_BUCKET, SUPABASE_KEY, SUPABASE_URL, smallImagePath } from './publicApi';
 
 export const supabase =
   SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
@@ -19,7 +19,7 @@ export async function isAdmin(userId: string): Promise<boolean> {
 }
 
 export async function removeImage(path: string) {
-  const { error } = await db().storage.from(PORTFOLIO_BUCKET).remove([path]);
+  const { error } = await db().storage.from(PORTFOLIO_BUCKET).remove([path, smallImagePath(path)]);
   // The photo is already off the site; a leftover file is not worth stopping for.
   if (error) console.error('Could not delete the old photo file', error);
 }

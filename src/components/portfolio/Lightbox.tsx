@@ -11,7 +11,7 @@ interface LightboxProps {
 }
 
 const control =
-  'flex h-11 w-11 items-center justify-center bg-espresso/70 text-ivory transition-colors hover:bg-espresso';
+  'flex h-11 w-11 items-center justify-center rounded-full bg-espresso/70 text-ivory transition-colors hover:bg-espresso';
 
 /** Full-screen photo view. The browser's <dialog> handles Escape and keyboard focus. */
 export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
@@ -49,7 +49,7 @@ export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
       <figure className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && onClose()}>
         <img
           key={item.id}
-          src={portfolioImageUrl(item.image_path)}
+          src={portfolioImageUrl(item.image_path, 'full')}
           alt={`${item.title}, ${item.category} makeup by Luxy Glam`}
           className="min-h-0 w-full flex-1 object-contain"
         />

@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Button } from '@/components/shared/Button';
 import { Input } from '@/components/shared/Input';
-import { Select } from '@/components/shared/Select';
 import { Textarea } from '@/components/shared/Textarea';
 import { Turnstile } from '@/components/shared/Turnstile';
 import { SERVICES } from '@/constants/services';
@@ -84,7 +83,7 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
 
   if (!ENQUIRIES_READY) {
     return (
-      <p className="border border-bronze/30 bg-nude/30 px-8 py-12 text-center text-body text-espresso/80">
+      <p className="py-12 text-center text-lg text-espresso/80">
         Our enquiry form is not open yet. Please check back soon.
       </p>
     );
@@ -92,7 +91,7 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
 
   if (sent) {
     return (
-      <div className="border border-bronze/30 bg-nude/30 px-8 py-12 text-center" role="status">
+      <div className="py-12 text-center" role="status">
         <p className="font-heading text-h3 text-espresso">Thank you</p>
         <p className="mt-3 text-body text-espresso/75">
           Your enquiry has been received. We’ll be in touch shortly.
@@ -138,11 +137,26 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
-      <Input id="fullName" label="Full name" autoComplete="name" error={errors.fullName?.message} {...register('fullName')} />
-      <Input id="email" label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
-      <Input id="phone" label="Phone or WhatsApp" type="tel" autoComplete="tel" error={errors.phone?.message} {...register('phone')} />
-      <Select id="service" label="Service of interest (optional)" options={SERVICE_OPTIONS} placeholder="Select a service" {...register('service')} />
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium">Service of interest (optional)</legend>
+        <div className="flex flex-wrap gap-2">
+          {SERVICE_OPTIONS.map((option) => (
+            <label
+              key={option.value}
+              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-espresso/30 bg-ivory px-3.5 text-sm has-checked:border-espresso has-checked:bg-espresso has-checked:text-ivory has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-bronze"
+            >
+              <input type="radio" value={option.value} className="sr-only" {...register('service')} />
+              {option.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <Input id="eventDate" label="Event date (optional)" type="date" min={today()} error={errors.eventDate?.message} {...register('eventDate')} />
+      <Input id="fullName" label="Full name" autoComplete="name" error={errors.fullName?.message} {...register('fullName')} />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Input id="email" label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
+        <Input id="phone" label="Phone or WhatsApp" type="tel" autoComplete="tel" error={errors.phone?.message} {...register('phone')} />
+      </div>
       <Textarea
         id="message"
         label="Message"
@@ -159,12 +173,12 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
       <Turnstile key={checkNumber} siteKey={TURNSTILE_SITE_KEY!} onToken={setToken} onLoadError={onCheckBlocked} />
 
       {sendError && (
-        <p role="alert" className="border border-rose/30 bg-rose/5 px-4 py-3 text-sm text-espresso">
+        <p role="alert" className="rounded-lg border border-rose/50 bg-ivory px-4 py-3 text-sm text-espresso">
           {sendError}
         </p>
       )}
-      <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-        {isSubmitting ? 'Sending…' : 'Send Enquiry'}
+      <Button type="submit" disabled={isSubmitting} className="w-full">
+        {isSubmitting ? 'Sending…' : 'Send enquiry'}
       </Button>
     </form>
   );

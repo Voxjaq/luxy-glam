@@ -29,18 +29,18 @@ export default function Portfolio() {
   const visible = filter === 'All' ? items : items.filter((i) => i.category === filter);
 
   return (
-    <main className="bg-ivory pb-24 pt-12">
+    <main className="bg-ivory pb-24 pt-12 lg:pt-20">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="grid items-end gap-6 lg:grid-cols-2">
           <Heading level={1}>Portfolio</Heading>
-          <p className="mt-4 text-body text-espresso/75">
+          <p className="max-w-md text-lg text-espresso/80 lg:justify-self-end">
             A curated selection of looks created for our clients. Every image
             reflects the care and artistry we bring to each appointment.
           </p>
         </div>
 
         {filters.length > 2 && (
-          <div className="mt-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category">
+          <div className="mt-10 flex flex-wrap gap-x-7 border-b border-espresso/15" role="group" aria-label="Filter by category">
             {filters.map((name) => (
               <button
                 key={name}
@@ -48,10 +48,10 @@ export default function Portfolio() {
                 aria-pressed={filter === name}
                 onClick={() => setFilter(name)}
                 className={cn(
-                  'min-h-11 border px-4 py-2 text-sm font-medium transition-colors',
+                  '-mb-px min-h-12 border-b-2 text-base transition-colors',
                   filter === name
-                    ? 'border-espresso bg-espresso text-ivory'
-                    : 'border-espresso/20 text-espresso hover:border-espresso/40'
+                    ? 'border-espresso text-espresso'
+                    : 'border-transparent text-espresso/65 hover:text-espresso'
                 )}
               >
                 {name}
@@ -62,9 +62,9 @@ export default function Portfolio() {
 
         <div className="mt-12">
           {loading ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-              {Array.from({ length: 6 }, (_, i) => (
-                <Skeleton key={i} className="aspect-[3/4]" />
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {Array.from({ length: 8 }, (_, i) => (
+                <Skeleton key={i} className="aspect-[3/4] rounded-xl" />
               ))}
             </div>
           ) : error ? (
@@ -76,19 +76,19 @@ export default function Portfolio() {
               className="mx-auto max-w-lg"
             />
           ) : (
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
               {visible.map((item, i) => (
                 <li key={item.id}>
                   <button
                     type="button"
                     onClick={() => setOpenIndex(i)}
                     aria-label={`View ${item.title}`}
-                    className="block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-nude"
+                    className="block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-xl bg-nude"
                   >
                     <PortfolioImage item={item} />
                   </button>
-                  <p className="mt-2 text-sm font-medium text-espresso">{item.title}</p>
-                  <p className="text-xs text-espresso/60">{item.category}</p>
+                  <p className="mt-3 font-medium text-espresso">{item.title}</p>
+                  <p className="text-sm text-espresso/70">{item.category}</p>
                 </li>
               ))}
             </ul>

@@ -1,90 +1,39 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { PortfolioImage } from '@/components/portfolio/PortfolioImage';
 import { ROUTES } from '@/constants/routes';
-import { useAsync } from '@/hooks/useAsync';
-import { getFeaturedPortfolio } from '@/lib/publicApi';
+import type { PortfolioItem } from '@/lib/types';
 
-/** Horizontal gallery of published photos, featured ones first. Hidden until there are photos. */
-export function PortfolioPreview() {
-  const { data } = useAsync(getFeaturedPortfolio);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (dir: 'left' | 'right') => {
-    if (!scrollerRef.current) return;
-    const amount = scrollerRef.current.clientWidth * 0.75;
-    scrollerRef.current.scrollBy({
-      left: dir === 'left' ? -amount : amount,
-      behavior: 'smooth',
-    });
-  };
-
-  if (!data?.length) return null;
+/** Up to four published photos, featured ones first. Hidden until there are photos. */
+export function PortfolioPreview({ items }: { items: PortfolioItem[] }) {
+  if (items.length === 0) return null;
 
   return (
-    <section className="bg-nude/40 py-20 md:py-28">
+    <section className="bg-ivory pt-20 md:pt-28">
       <Container>
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <Heading level={2}>A Glimpse of Our Work.</Heading>
-            <p className="mt-2 text-body text-espresso/70">
-              A selection of recent looks created for our clients.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Heading level={2} className="lg:text-6xl">A glimpse of our work</Heading>
           <Link
             to={ROUTES.PORTFOLIO}
-            className="text-sm font-medium text-espresso underline decoration-bronze/60 underline-offset-4 transition-colors hover:decoration-bronze"
+            className="inline-flex min-h-11 items-center underline decoration-espresso/50 underline-offset-8 hover:decoration-espresso"
           >
             View full portfolio
           </Link>
         </div>
-
-        {/* Horizontal scroller */}
-        <div className="relative">
-          <div
-            ref={scrollerRef}
-            className="flex gap-4 overflow-x-auto scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            tabIndex={0}
-            role="region"
-            aria-label="Portfolio preview gallery"
-          >
-            {data.map((item) => (
-              <Link
-                key={item.id}
-                to={ROUTES.PORTFOLIO}
-                className="group relative aspect-[3/4] w-64 shrink-0 overflow-hidden bg-nude sm:w-72"
-              >
-                <PortfolioImage item={item} />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 to-transparent p-4 pt-12 text-sm font-medium text-ivory">
-                  {item.title}
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+          {items.slice(0, 4).map((item) => (
+            <li key={item.id}>
+              <Link to={ROUTES.PORTFOLIO} className="group block">
+                <span className="block aspect-3/4 overflow-hidden rounded-xl bg-nude">
+                  <PortfolioImage item={item} />
                 </span>
+                <span className="mt-3 block font-medium group-hover:underline">{item.title}</span>
+                <span className="block text-sm text-espresso/70">{item.category}</span>
               </Link>
-            ))}
-          </div>
-
-          {/* Desktop arrows */}
-          <div className="mt-6 hidden items-center gap-3 md:flex">
-            <button
-              type="button"
-              onClick={() => scroll('left')}
-              className="flex h-11 w-11 items-center justify-center border border-espresso/20 text-espresso transition-colors hover:border-espresso/40"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scroll('right')}
-              className="flex h-11 w-11 items-center justify-center border border-espresso/20 text-espresso transition-colors hover:border-espresso/40"
-              aria-label="Scroll right"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

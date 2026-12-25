@@ -1,47 +1,76 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Minus, Plus } from 'lucide-react';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
+import { StudioPicture } from '@/components/shared/StudioPicture';
 import { ROUTES } from '@/constants/routes';
 import { SERVICES } from '@/constants/services';
+import { SERVICE_IMAGES } from '@/constants/studioImages';
+import { cn } from '@/utils/cn';
 
+/** Lookbook of services: choosing one opens its text and changes the picture. */
 export function ServicesPreview() {
+  const [open, setOpen] = useState(0);
+
   return (
-    <section className="bg-ivory py-20 md:py-28">
+    <section className="bg-espresso py-20 text-ivory md:py-28">
       <Container>
-        <div className="mb-12 text-center">
-          <Heading level={2}>Makeup for Every Occasion.</Heading>
-          <p className="mx-auto mt-3 max-w-xl text-body text-espresso/70">
-            From soft everyday glam to full bridal artistry — we create looks
-            that feel intentional and uniquely yours.
+        <div className="flex flex-col justify-between gap-5 border-b border-ivory/15 pb-10 md:flex-row md:items-end">
+          <Heading level={2} className="text-ivory lg:text-6xl">Makeup for every occasion</Heading>
+          <p className="max-w-sm text-ivory/75 md:text-right">
+            From soft everyday glam to full bridal artistry, we create looks that
+            feel intentional and uniquely yours.
           </p>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service) => (
-            <div
-              key={service.name}
-              className="border border-espresso/10 bg-ivory p-6 transition-colors hover:border-bronze/40"
-            >
-              <h3 className="font-heading text-h4 text-espresso">
-                {service.name}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-espresso/70">
-                {service.summary}
-              </p>
-              <p className="mt-4 text-xs font-medium uppercase tracking-wider text-bronze">
-                Contact us for pricing
-              </p>
-            </div>
-          ))}
-        </div>
+        <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-20">
+          <div className="relative aspect-square overflow-hidden rounded-2xl bg-ivory/10 md:aspect-4/5">
+            {SERVICES.map((s, i) => (
+              <StudioPicture
+                key={s.name}
+                name={SERVICE_IMAGES[s.name]}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className={cn(
+                  'absolute inset-0 h-full w-full transition-opacity duration-500',
+                  i === open ? 'opacity-100' : 'opacity-0'
+                )}
+              />
+            ))}
+          </div>
 
-        <div className="mt-12 text-center">
-          <Link
-            to={ROUTES.SERVICES}
-            className="inline-flex items-center justify-center border border-espresso/25 px-6 py-3 text-sm font-medium text-espresso transition-colors hover:border-espresso/50"
-          >
-            View all services
-          </Link>
+          <div className="self-center">
+            <ul>
+              {SERVICES.map((s, i) => (
+                <li key={s.name} className="border-b border-ivory/15">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={i === open}
+                      aria-controls={`service-${i}`}
+                      onClick={() => setOpen(i)}
+                      className={cn(
+                        'flex w-full items-center justify-between gap-4 py-4 text-left font-heading text-2xl transition-colors lg:text-3xl',
+                        i === open ? 'text-ivory' : 'text-ivory/60 hover:text-ivory'
+                      )}
+                    >
+                      {s.name}
+                      {i === open ? <Minus className="h-5 w-5 shrink-0" /> : <Plus className="h-5 w-5 shrink-0" />}
+                    </button>
+                  </h3>
+                  <div id={`service-${i}`} hidden={i !== open} className="pb-6">
+                    <p className="max-w-md text-ivory/75">{s.summary}</p>
+                    <Link
+                      to={`${ROUTES.CONTACT}?service=${encodeURIComponent(s.name)}`}
+                      className="mt-3 inline-flex min-h-11 items-center underline decoration-bronze underline-offset-8 hover:decoration-ivory"
+                    >
+                      Enquire for pricing
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>

@@ -13,13 +13,12 @@ export default function Testimonials() {
   const { data, loading, error, reload } = useAsync(getTestimonials);
 
   return (
-    <main className="bg-ivory pb-24 pt-12">
+    <main className="bg-ivory pb-24 pt-12 lg:pt-20">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <Heading level={1}>Testimonials</Heading>
-          <p className="mt-4 text-body text-espresso/75">
-            Honest words from clients who trusted Luxy Glam with their most
-            important moments.
+        <div className="grid items-end gap-6 border-b border-espresso/15 pb-10 lg:grid-cols-2">
+          <Heading level={1}>Kind words</Heading>
+          <p className="max-w-md text-lg text-espresso/80 lg:justify-self-end">
+            From clients who trusted Luxy Glam with their most important moments.
           </p>
         </div>
 

@@ -15,7 +15,7 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        'border border-rose/20 bg-rose/5 px-8 py-12 text-center',
+        'rounded-2xl border border-rose/20 bg-rose/5 px-8 py-12 text-center',
         className
       )}
       role="alert"

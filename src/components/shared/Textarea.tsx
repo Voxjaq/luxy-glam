@@ -23,7 +23,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={id}
           className={cn(
-            'w-full border border-espresso/20 bg-ivory px-4 py-3 text-body text-espresso placeholder:text-espresso/40 transition-colors focus:border-bronze focus:outline-none focus:ring-1 focus:ring-bronze min-h-[120px] resize-y',
+            'w-full rounded-lg border border-espresso/30 bg-ivory px-4 py-3 text-body text-espresso placeholder:text-espresso/40 transition-colors focus:border-bronze focus:outline-none focus:ring-1 focus:ring-bronze min-h-[120px] resize-y',
             error && 'border-rose focus:border-rose focus:ring-rose',
             className
           )}

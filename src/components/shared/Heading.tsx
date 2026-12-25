@@ -11,8 +11,8 @@ interface HeadingProps {
 }
 
 const sizeMap: Record<Level, string> = {
-  1: 'text-h1 md:text-display',
-  2: 'text-h2',
+  1: 'text-5xl leading-[1.05] md:text-7xl',
+  2: 'text-4xl leading-[1.08] md:text-5xl',
   3: 'text-h3',
   4: 'text-h4',
 };
@@ -27,7 +27,7 @@ export function Heading({
   return (
     <Tag
       className={cn(
-        'font-heading font-medium text-espresso tracking-tight',
+        'font-heading font-normal text-espresso tracking-tight',
         sizeMap[level],
         className
       )}

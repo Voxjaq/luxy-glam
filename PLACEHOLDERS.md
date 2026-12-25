@@ -17,7 +17,7 @@ The site hides contact details that are not set, so nothing false is shown meanw
 
 ## Photos
 
-- **Homepage:** save as `public/images/hero.jpg` (about 1600px wide, under 300 KB) and set `heroImage: '/images/hero.jpg'` in `site.ts`.
+- **Homepage:** nothing to upload. The moving wall uses published portfolio photos and fills any gaps with the studio still lifes in `public/studio`. With 10 or more photos it is all real work.
 - **Portfolio:** add in `/admin/portfolio`. Only publish with the client's permission.
 
 ## Legal pages (must be filled in before launch)

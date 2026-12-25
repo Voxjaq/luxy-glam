@@ -4,7 +4,7 @@ import type { PortfolioItem } from '@/lib/types';
 export function PortfolioImage({ item }: { item: PortfolioItem }) {
   return (
     <img
-      src={portfolioImageUrl(item.image_path)}
+      src={portfolioImageUrl(item.image_path, 'small')}
       alt={`${item.title}, ${item.category} makeup by Luxy Glam`}
       loading="lazy"
       decoding="async"

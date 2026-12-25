@@ -32,7 +32,7 @@ export const getPortfolio = (signal: AbortSignal) =>
 
 export const getFeaturedPortfolio = (signal: AbortSignal) =>
   getRows<PortfolioItem>(
-    'portfolio?select=*&published=is.true&order=featured.desc,display_order.asc,created_at.desc&limit=8',
+    'portfolio?select=*&published=is.true&order=featured.desc,display_order.asc,created_at.desc&limit=10',
     signal
   );
 
@@ -42,8 +42,12 @@ export const getTestimonials = (signal: AbortSignal) =>
     signal
   );
 
-export function portfolioImageUrl(path: string): string {
-  return `${SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${path}`;
+/** Every photo is stored twice: `name.jpg` (full size) and `name_sm.jpg` (small). */
+export const smallImagePath = (path: string) => path.replace(/\.jpg$/, '_sm.jpg');
+
+export function portfolioImageUrl(path: string, size: 'full' | 'small'): string {
+  const file = size === 'small' ? smallImagePath(path) : path;
+  return `${SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${file}`;
 }
 
 export interface EnquiryPayload {

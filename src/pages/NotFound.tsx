@@ -17,13 +17,13 @@ export default function NotFound() {
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link
           to={ROUTES.HOME}
-          className="inline-flex items-center justify-center bg-bronze px-6 py-3 text-sm font-medium text-ivory transition-opacity hover:opacity-90"
+          className="inline-flex items-center justify-center rounded-lg bg-espresso px-6 py-3 font-medium text-ivory hover:bg-espresso/85"
         >
           Return Home
         </Link>
         <Link
           to={ROUTES.PORTFOLIO}
-          className="inline-flex items-center justify-center border border-espresso/20 px-6 py-3 text-sm font-medium text-espresso transition-colors hover:border-espresso/40"
+          className="inline-flex items-center justify-center rounded-lg border border-espresso/30 px-6 py-3 font-medium text-espresso transition-colors hover:border-espresso/40"
         >
           Explore Portfolio
         </Link>

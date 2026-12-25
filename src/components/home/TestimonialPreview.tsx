@@ -12,26 +12,26 @@ export function TestimonialPreview() {
   if (!data?.length) return null;
 
   return (
-    <section className="bg-nude/30 py-20 md:py-28">
+    <section className="bg-ivory pt-20 md:pt-28">
       <Container>
-        <div className="mb-10 text-center">
-          <Heading level={2}>Kind Words from Our Clients.</Heading>
+        <div className="mb-10">
+          <Heading level={2} className="lg:text-6xl">Kind words from our clients</Heading>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6">
+        <div className="flex flex-col gap-5 md:flex-row">
           {data.slice(0, 3).map((t) => (
-            <div key={t.id} className="w-full md:max-w-sm">
+            <div key={t.id} className="flex-1">
               <TestimonialCard testimonial={t} />
             </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-6">
           <Link
             to={ROUTES.TESTIMONIALS}
-            className="text-sm font-medium text-espresso underline decoration-bronze/60 underline-offset-4 hover:decoration-bronze"
+            className="inline-flex min-h-11 items-center underline decoration-espresso/50 underline-offset-8 hover:decoration-espresso"
           >
-            Read more testimonials
+            Read more
           </Link>
         </div>
       </Container>

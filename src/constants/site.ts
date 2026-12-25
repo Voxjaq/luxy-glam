@@ -17,8 +17,6 @@ interface SiteDetails {
   instagram: string | null;
   /** Shown on the Contact page, e.g. 'East Legon, Accra' */
   location: string | null;
-  /** Main homepage photo. Put the file in public/images, e.g. '/images/hero.jpg' */
-  heroImage: string | null;
 }
 
 export const SITE: SiteDetails = {
@@ -30,7 +28,6 @@ export const SITE: SiteDetails = {
   email: null,
   instagram: null,
   location: null,
-  heroImage: null,
 };
 
 /** WhatsApp chat link with a ready-made first message, or null if no number is set. */
