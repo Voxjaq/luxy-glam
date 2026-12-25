@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { portfolioImageUrl } from '@/lib/publicApi';
-import type { PortfolioItem } from '@/lib/types';
+import { portfolioImageUrl, type PortfolioItem } from '@/constants/portfolio';
 
 interface LightboxProps {
   items: PortfolioItem[];
@@ -48,8 +47,8 @@ export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
     >
       <figure className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && onClose()}>
         <img
-          key={item.id}
-          src={portfolioImageUrl(item.image_path, 'full')}
+          key={item.file}
+          src={portfolioImageUrl(item, 'full')}
           alt={`${item.title}, ${item.category} makeup by Luxy Glam`}
           className="min-h-0 w-full flex-1 object-contain"
         />

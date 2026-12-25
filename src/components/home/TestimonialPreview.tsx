@@ -3,13 +3,11 @@ import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { TestimonialCard } from '@/components/testimonials/TestimonialCard';
 import { ROUTES } from '@/constants/routes';
-import { useAsync } from '@/hooks/useAsync';
-import { getTestimonials } from '@/lib/publicApi';
+import { TESTIMONIALS } from '@/constants/testimonials';
 
-/** Up to three published reviews. Hidden until there is at least one. */
+/** Up to three reviews. Hidden until there is at least one. */
 export function TestimonialPreview() {
-  const { data } = useAsync(getTestimonials);
-  if (!data?.length) return null;
+  if (TESTIMONIALS.length === 0) return null;
 
   return (
     <section className="bg-ivory pt-20 md:pt-28">
@@ -19,8 +17,8 @@ export function TestimonialPreview() {
         </div>
 
         <div className="flex flex-col gap-5 md:flex-row">
-          {data.slice(0, 3).map((t) => (
-            <div key={t.id} className="flex-1">
+          {TESTIMONIALS.slice(0, 3).map((t, i) => (
+            <div key={i} className="flex-1">
               <TestimonialCard testimonial={t} />
             </div>
           ))}

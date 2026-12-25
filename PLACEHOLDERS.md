@@ -17,8 +17,12 @@ The site hides contact details that are not set, so nothing false is shown meanw
 
 ## Photos
 
-- **Homepage:** nothing to upload. The moving wall uses published portfolio photos and fills any gaps with the studio still lifes in `public/studio`. With 10 or more photos it is all real work.
-- **Portfolio:** add in `/admin/portfolio`. Only publish with the client's permission.
+- **Homepage:** nothing to upload. The moving wall uses the portfolio photos and fills any gaps with the studio still lifes in `public/studio`. With 10 or more photos it is all real work.
+- **Portfolio:** files in `public/portfolio`, listed in `src/constants/portfolio.ts`. Only add with the client's permission.
+
+## Reviews
+
+Real reviews go in `src/constants/testimonials.ts`, with the client's permission.
 
 ## Legal pages (must be filled in before launch)
 

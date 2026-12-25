@@ -14,11 +14,6 @@ import NotFound from '@/pages/NotFound';
 const Contact = lazy(() => import('@/pages/Contact'));
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 const TermsAndConditions = lazy(() => import('@/pages/TermsAndConditions'));
-const AdminLogin = lazy(() => import('@/pages/admin/Login'));
-const AdminLayout = lazy(() => import('@/components/admin/AdminLayout'));
-const AdminDashboard = lazy(() => import('@/pages/admin/Dashboard'));
-const PortfolioAdmin = lazy(() => import('@/pages/admin/PortfolioAdmin'));
-const TestimonialAdmin = lazy(() => import('@/pages/admin/TestimonialAdmin'));
 
 export default function App() {
   return (
@@ -26,7 +21,6 @@ export default function App() {
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-screen bg-ivory" />}>
         <Routes>
-          {/* Public pages with shared layout */}
           <Route element={<Layout />}>
             <Route path={ROUTES.HOME} element={<Home />} />
             <Route path={ROUTES.PORTFOLIO} element={<Portfolio />} />
@@ -35,14 +29,6 @@ export default function App() {
             <Route path={ROUTES.CONTACT} element={<Contact />} />
             <Route path={ROUTES.PRIVACY} element={<PrivacyPolicy />} />
             <Route path={ROUTES.TERMS} element={<TermsAndConditions />} />
-          </Route>
-
-          {/* Admin: AdminLayout sends anyone who is not a signed-in admin to login */}
-          <Route path={ROUTES.ADMIN.LOGIN} element={<AdminLogin />} />
-          <Route element={<AdminLayout />}>
-            <Route path={ROUTES.ADMIN.DASHBOARD} element={<AdminDashboard />} />
-            <Route path={ROUTES.ADMIN.PORTFOLIO} element={<PortfolioAdmin />} />
-            <Route path={ROUTES.ADMIN.TESTIMONIALS} element={<TestimonialAdmin />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

@@ -28,14 +28,14 @@ export default function TermsAndConditions() {
               <p className="mt-3">
                 This website provides information about professional makeup
                 artistry services offered by {SITE.businessName} and allows
-                visitors to submit enquiries.
+                visitors to send enquiries.
               </p>
             </section>
 
             <section>
               <h2 className="font-heading text-h3 text-espresso">3. Enquiries and appointment requests</h2>
               <p className="mt-3">
-                Submitting an enquiry does not create a booking or contract. All
+                Sending an enquiry does not create a booking or contract. All
                 appointments are confirmed separately by {SITE.businessName} via
                 WhatsApp, phone or email.
               </p>

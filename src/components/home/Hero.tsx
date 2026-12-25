@@ -1,31 +1,27 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PhotoWall } from '@/components/hero/PhotoWall';
+import { PORTFOLIO, portfolioImageUrl } from '@/constants/portfolio';
 import { ROUTES } from '@/constants/routes';
 import { STUDIO_IMAGES, studioImageUrl } from '@/constants/studioImages';
-import { portfolioImageUrl } from '@/lib/publicApi';
-import type { PortfolioItem } from '@/lib/types';
 
 const WALL_SIZE = 10;
 
-interface HeroProps {
-  /** Published photos, or null while they are still loading. */
-  photos: PortfolioItem[] | null;
+/** Real work comes first. Studio still lifes fill whatever space is left. */
+function wallUrls() {
+  const work = PORTFOLIO.slice(0, WALL_SIZE).map((item) => portfolioImageUrl(item, 'small'));
+  const sharp = window.innerWidth >= 768 && window.devicePixelRatio > 1;
+  const studio = STUDIO_IMAGES.map((name) => studioImageUrl(name, sharp ? 768 : 400));
+  return [...work, ...studio].slice(0, WALL_SIZE);
 }
 
-export function Hero({ photos }: HeroProps) {
-  // Real work comes first. Studio still lifes fill whatever space is left.
-  const urls = useMemo(() => {
-    if (!photos) return null;
-    const work = photos.slice(0, WALL_SIZE).map((p) => portfolioImageUrl(p.image_path, 'small'));
-    const sharp = window.innerWidth >= 768 && window.devicePixelRatio > 1;
-    const studio = STUDIO_IMAGES.map((name) => studioImageUrl(name, sharp ? 768 : 400));
-    return [...work, ...studio].slice(0, WALL_SIZE);
-  }, [photos]);
+export function Hero() {
+  // Worked out once, so the wall does not restart when the window is resized.
+  const [urls] = useState(wallUrls);
 
   return (
     <section className="relative isolate flex h-[calc(100svh-4rem)] max-h-[900px] min-h-[600px] items-center justify-center overflow-hidden bg-ivory lg:h-[calc(100svh-5rem)]">
-      {urls && <PhotoWall urls={urls} />}
+      <PhotoWall urls={urls} />
 
       {/* Soft light behind the words, and faded sides */}
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0" />

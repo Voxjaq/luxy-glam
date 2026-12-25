@@ -1,7 +1,4 @@
-/**
- * Canonical portfolio categories.
- * Must stay in sync with the CHECK constraint in the portfolio table migration.
- */
+/** Portfolio categories, in the order the filter shows them. */
 export const PORTFOLIO_CATEGORIES = [
   'Bridal',
   'Soft Glam',

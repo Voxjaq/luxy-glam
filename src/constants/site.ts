@@ -30,12 +30,15 @@ export const SITE: SiteDetails = {
   location: null,
 };
 
-/** WhatsApp chat link with a ready-made first message, or null if no number is set. */
-export const WHATSAPP_URL = SITE.whatsapp
-  ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-      'Hello Luxy Glam, I would like to enquire about a makeup appointment.'
-    )}`
-  : null;
+/** WhatsApp chat link with a ready-made message, or null if no number is set. */
+export const whatsappUrl = (message: string) =>
+  SITE.whatsapp
+    ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
+    : null;
+
+export const WHATSAPP_URL = whatsappUrl(
+  'Hello Luxy Glam, I would like to enquire about a makeup appointment.'
+);
 
 /** '@name' taken from the Instagram link. */
 export const INSTAGRAM_HANDLE = SITE.instagram

@@ -3,11 +3,11 @@ import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { PortfolioImage } from '@/components/portfolio/PortfolioImage';
 import { ROUTES } from '@/constants/routes';
-import type { PortfolioItem } from '@/lib/types';
+import { PORTFOLIO } from '@/constants/portfolio';
 
-/** Up to four published photos, featured ones first. Hidden until there are photos. */
-export function PortfolioPreview({ items }: { items: PortfolioItem[] }) {
-  if (items.length === 0) return null;
+/** The first four portfolio photos. Hidden until there are photos. */
+export function PortfolioPreview() {
+  if (PORTFOLIO.length === 0) return null;
 
   return (
     <section className="bg-ivory pt-20 md:pt-28">
@@ -22,8 +22,8 @@ export function PortfolioPreview({ items }: { items: PortfolioItem[] }) {
           </Link>
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
-          {items.slice(0, 4).map((item) => (
-            <li key={item.id}>
+          {PORTFOLIO.slice(0, 4).map((item) => (
+            <li key={item.file}>
               <Link to={ROUTES.PORTFOLIO} className="group block">
                 <span className="block aspect-3/4 overflow-hidden rounded-xl bg-nude">
                   <PortfolioImage item={item} />

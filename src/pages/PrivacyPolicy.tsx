@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
         <article className="mx-auto max-w-3xl">
           <Heading level={1}>Privacy Policy</Heading>
           <p className="mt-2 text-sm text-espresso/55">
-            Last updated: 24 December 2026
+            Last updated: 25 December 2026
           </p>
 
           <div className="prose prose-espresso mt-10 space-y-8 text-body leading-relaxed text-espresso/85">
@@ -29,20 +29,21 @@ export default function PrivacyPolicy() {
             <section>
               <h2 className="font-heading text-h3 text-espresso">2. Information we collect</h2>
               <p className="mt-3">
-                When you submit an enquiry form we collect:
+                This website does not save your details. The enquiry form turns
+                what you type into a WhatsApp message on your own device. We
+                receive it only if you press send in WhatsApp. That message can
+                include:
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
-                <li>Full name</li>
-                <li>Email address</li>
-                <li>Phone number</li>
+                <li>Your name</li>
                 <li>Service of interest</li>
-                <li>Optional event date</li>
-                <li>Message content</li>
+                <li>Event date</li>
+                <li>Anything else you write</li>
               </ul>
               <p className="mt-3">
-                We also collect technical data necessary for security (for
-                example a scrambled version of your IP address, used only to limit
-                spam).
+                As with any WhatsApp chat, we also see your phone number and
+                profile. The website has no accounts and uses no advertising or
+                tracking cookies.
               </p>
             </section>
 
@@ -58,28 +59,29 @@ export default function PrivacyPolicy() {
             <section>
               <h2 className="font-heading text-h3 text-espresso">4. Storage and access</h2>
               <p className="mt-3">
-                Enquiry data is stored securely in a Supabase (PostgreSQL)
-                database. Access is restricted to authorised administrators of
-                {SITE.businessName} only. Data is transmitted over HTTPS.
+                Your message stays in the WhatsApp account of {SITE.businessName},
+                where only the people who handle enquiries can read it.
               </p>
             </section>
 
             <section>
-              <h2 className="font-heading text-h3 text-espresso">5. Third-party processors</h2>
+              <h2 className="font-heading text-h3 text-espresso">5. Other companies involved</h2>
               <p className="mt-3">
-                We use the following processors to operate the website:
+                These companies handle information under their own privacy policies:
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
-                <li>Supabase — database, authentication and storage</li>
-                <li>Vercel — website hosting</li>
-                <li>Cloudflare — spam protection (Turnstile)</li>
+                <li>WhatsApp: carries your enquiry when you send it</li>
+                <li>
+                  Vercel: hosts this website and handles technical details such as
+                  your IP address when you visit
+                </li>
               </ul>
             </section>
 
             <section>
               <h2 className="font-heading text-h3 text-espresso">6. Retention</h2>
               <p className="mt-3">
-                We retain enquiry records for as long as necessary to provide
+                We keep enquiry messages for as long as necessary to provide
                 services and for legitimate business or legal purposes. You may
                 request deletion at any time.
               </p>

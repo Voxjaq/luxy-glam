@@ -1,32 +1,28 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { EmptyState } from '@/components/feedback/EmptyState';
-import { ErrorState } from '@/components/feedback/ErrorState';
-import { Skeleton } from '@/components/skeletons/Skeleton';
 import { Lightbox } from '@/components/portfolio/Lightbox';
 import { PortfolioImage } from '@/components/portfolio/PortfolioImage';
+import { PORTFOLIO } from '@/constants/portfolio';
 import { PORTFOLIO_CATEGORIES, type PortfolioCategory } from '@/constants/categories';
-import { useAsync } from '@/hooks/useAsync';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { getPortfolio } from '@/lib/publicApi';
 import { cn } from '@/utils/cn';
 
 type Filter = PortfolioCategory | 'All';
 
+// Only offer categories that have photos, so no filter leads to an empty page.
+const filters: Filter[] = [
+  'All',
+  ...PORTFOLIO_CATEGORIES.filter((c) => PORTFOLIO.some((i) => i.category === c)),
+];
+
 export default function Portfolio() {
   usePageTitle('Portfolio');
-  const { data, loading, error, reload } = useAsync(getPortfolio);
   const [filter, setFilter] = useState<Filter>('All');
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const items = useMemo(() => data ?? [], [data]);
-  // Only offer categories that have photos, so no filter leads to an empty page.
-  const filters = useMemo<Filter[]>(
-    () => ['All', ...PORTFOLIO_CATEGORIES.filter((c) => items.some((i) => i.category === c))],
-    [items]
-  );
-  const visible = filter === 'All' ? items : items.filter((i) => i.category === filter);
+  const visible = filter === 'All' ? PORTFOLIO : PORTFOLIO.filter((i) => i.category === filter);
 
   return (
     <main className="bg-ivory pb-24 pt-12 lg:pt-20">
@@ -61,15 +57,7 @@ export default function Portfolio() {
         )}
 
         <div className="mt-12">
-          {loading ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {Array.from({ length: 8 }, (_, i) => (
-                <Skeleton key={i} className="aspect-[3/4] rounded-xl" />
-              ))}
-            </div>
-          ) : error ? (
-            <ErrorState onRetry={reload} className="mx-auto max-w-lg" />
-          ) : visible.length === 0 ? (
+          {visible.length === 0 ? (
             <EmptyState
               title="New work is on its way."
               description="Our portfolio is being prepared. Please check back soon."
@@ -78,7 +66,7 @@ export default function Portfolio() {
           ) : (
             <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
               {visible.map((item, i) => (
-                <li key={item.id}>
+                <li key={item.file}>
                   <button
                     type="button"
                     onClick={() => setOpenIndex(i)}

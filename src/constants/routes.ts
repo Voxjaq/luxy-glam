@@ -6,12 +6,6 @@ export const ROUTES = {
   CONTACT: '/contact',
   PRIVACY: '/privacy',
   TERMS: '/terms',
-  ADMIN: {
-    LOGIN: '/admin/login',
-    DASHBOARD: '/admin',
-    PORTFOLIO: '/admin/portfolio',
-    TESTIMONIALS: '/admin/testimonials',
-  },
 } as const;
 
 export const PUBLIC_NAV = [

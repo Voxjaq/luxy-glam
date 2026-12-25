@@ -1,4 +1,4 @@
-import type { Testimonial } from '@/lib/types';
+import type { Testimonial } from '@/constants/testimonials';
 
 export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
@@ -7,7 +7,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         “{testimonial.review}”
       </blockquote>
       <figcaption className="mt-6 text-sm">
-        <span className="font-medium text-espresso">{testimonial.client_name}</span>
+        <span className="font-medium text-espresso">{testimonial.clientName}</span>
         {testimonial.service && (
           <span className="block text-espresso/70">{testimonial.service}</span>
         )}

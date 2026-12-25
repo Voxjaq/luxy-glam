@@ -1,23 +1,12 @@
-import { useCallback, useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import type { FormEvent } from 'react';
 import { Button } from '@/components/shared/Button';
 import { Input } from '@/components/shared/Input';
 import { Textarea } from '@/components/shared/Textarea';
-import { Turnstile } from '@/components/shared/Turnstile';
 import { SERVICES } from '@/constants/services';
-import {
-  ENQUIRIES_READY,
-  TURNSTILE_SITE_KEY,
-  sendEnquiry,
-  type EnquiryResult,
-} from '@/lib/publicApi';
+import { SITE, whatsappUrl } from '@/constants/site';
 
-const SERVICE_OPTIONS = [
-  ...SERVICES.map((s) => ({ value: s.name as string, label: s.name as string })),
-  { value: 'Other', label: 'Other / Not sure yet' },
-];
+const NOT_SURE = 'Not sure yet';
+const SERVICE_OPTIONS: string[] = [...SERVICES.map((s) => s.name), NOT_SURE];
 
 /** Today in the visitor's own time zone, as YYYY-MM-DD. */
 function today() {
@@ -25,63 +14,33 @@ function today() {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
-// Keep in step with supabase/functions/submit-enquiry, which checks again.
-const schema = z.object({
-  fullName: z.string().trim().min(2, 'Please enter your name').max(100, 'That name is too long'),
-  email: z.string().trim().email('Please enter a valid email address').max(255),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[\d\s()-]{7,20}$/, 'Please enter a valid phone number'),
-  service: z.string(),
-  eventDate: z.string().refine((v) => !v || v >= today(), 'Please choose a date that has not passed'),
-  message: z
-    .string()
-    .trim()
-    .min(10, 'Please add a few more details')
-    .max(2000, 'Please keep this under 2,000 characters'),
-  website: z.string(),
-});
-
-type FormValues = z.infer<typeof schema>;
-
-const ERRORS: Record<Exclude<EnquiryResult, 'ok'>, string> = {
-  rate_limit: 'You have sent several enquiries already. Please try again in an hour.',
-  verification: 'The security check did not go through. Please complete it again and resend.',
-  failed: 'Your enquiry was not sent. Please check your connection and try again.',
-};
-
-export function EnquiryForm({ initialService }: { initialService: string | null }) {
-  const [sent, setSent] = useState(false);
-  const [sendError, setSendError] = useState<string | null>(null);
-  const [token, setToken] = useState<string | null>(null);
-  const [checkNumber, setCheckNumber] = useState(0);
-  // The same details keep the same key, so a retry on a slow network is saved once.
-  const attempt = useRef({ details: '', key: '' });
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      fullName: '',
-      email: '',
-      phone: '',
-      service: SERVICE_OPTIONS.some((o) => o.value === initialService) ? initialService! : '',
-      eventDate: '',
-      message: '',
-      website: '',
-    },
+/** '2027-02-14' becomes '14 February 2027'. */
+function readableDate(value: string) {
+  return new Date(`${value}T00:00`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
   });
+}
 
-  const onCheckBlocked = useCallback(
-    () => setSendError('The security check could not load. Please refresh the page and try again.'),
-    []
-  );
+function writeMessage(form: FormData) {
+  const read = (name: string) => String(form.get(name) ?? '').trim();
+  const service = read('service');
+  const date = read('eventDate');
 
-  if (!ENQUIRIES_READY) {
+  return [
+    `Hello ${SITE.businessName}, my name is ${read('fullName')}.`,
+    service && `Service: ${service}`,
+    date && `Date: ${readableDate(date)}`,
+    read('message'),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+/** Turns the visitor's details into a WhatsApp message. Nothing is saved by the site. */
+export function EnquiryForm({ initialService }: { initialService: string | null }) {
+  if (!SITE.whatsapp) {
     return (
       <p className="py-12 text-center text-lg text-espresso/80">
         Our enquiry form is not open yet. Please check back soon.
@@ -89,97 +48,54 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
     );
   }
 
-  if (sent) {
-    return (
-      <div className="py-12 text-center" role="status">
-        <p className="font-heading text-h3 text-espresso">Thank you</p>
-        <p className="mt-3 text-body text-espresso/75">
-          Your enquiry has been received. We’ll be in touch shortly.
-        </p>
-        <p className="mt-2 text-sm text-espresso/60">This does not confirm an appointment.</p>
-      </div>
-    );
-  }
-
-  const onSubmit = async (values: FormValues) => {
-    if (!token) {
-      setSendError('Please complete the security check, then send again.');
-      return;
-    }
-    setSendError(null);
-
-    const details = JSON.stringify(values);
-    if (attempt.current.details !== details) {
-      attempt.current = { details, key: crypto.randomUUID() };
-    }
-
-    const result = await sendEnquiry({
-      full_name: values.fullName,
-      email: values.email,
-      phone: values.phone,
-      service_interest: values.service || null,
-      event_date: values.eventDate || null,
-      message: values.message,
-      website: values.website,
-      turnstile_token: token,
-      idempotency_key: attempt.current.key,
-    });
-
-    if (result === 'ok') {
-      setSent(true);
-      return;
-    }
-    setSendError(ERRORS[result]);
-    // Each check works once, so ask for a new one before the next try.
-    setToken(null);
-    setCheckNumber((n) => n + 1);
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const url = whatsappUrl(writeMessage(new FormData(e.currentTarget)));
+    if (!url) return;
+    // Some phones and in-app browsers block new tabs, so fall back to this one.
+    const tab = window.open(url, '_blank');
+    if (tab) tab.opener = null;
+    else window.location.href = url;
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5">
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Service of interest (optional)</legend>
         <div className="flex flex-wrap gap-2">
-          {SERVICE_OPTIONS.map((option) => (
+          {SERVICE_OPTIONS.map((name) => (
             <label
-              key={option.value}
+              key={name}
               className="flex min-h-11 cursor-pointer items-center rounded-lg border border-espresso/30 bg-ivory px-3.5 text-sm has-checked:border-espresso has-checked:bg-espresso has-checked:text-ivory has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-bronze"
             >
-              <input type="radio" value={option.value} className="sr-only" {...register('service')} />
-              {option.label}
+              <input
+                type="radio"
+                name="service"
+                value={name}
+                defaultChecked={name === initialService}
+                className="sr-only"
+              />
+              {name}
             </label>
           ))}
         </div>
       </fieldset>
-      <Input id="eventDate" label="Event date (optional)" type="date" min={today()} error={errors.eventDate?.message} {...register('eventDate')} />
-      <Input id="fullName" label="Full name" autoComplete="name" error={errors.fullName?.message} {...register('fullName')} />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Input id="email" label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
-        <Input id="phone" label="Phone or WhatsApp" type="tel" autoComplete="tel" error={errors.phone?.message} {...register('phone')} />
-      </div>
+      <Input id="eventDate" name="eventDate" label="Event date (optional)" type="date" min={today()} />
+      <Input id="fullName" name="fullName" label="Your name" autoComplete="name" required pattern=".*\S.*" title="Please enter your name" maxLength={100} />
       <Textarea
         id="message"
-        label="Message"
+        name="message"
+        label="Message (optional)"
         rows={5}
+        maxLength={1000}
         placeholder="Tell us a little about the occasion and any preferences..."
-        error={errors.message?.message}
-        {...register('message')}
       />
-      {/* Hidden field that only bots fill in */}
-      <div className="absolute left-[-9999px]" aria-hidden="true">
-        <input type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
-      </div>
-
-      <Turnstile key={checkNumber} siteKey={TURNSTILE_SITE_KEY!} onToken={setToken} onLoadError={onCheckBlocked} />
-
-      {sendError && (
-        <p role="alert" className="rounded-lg border border-rose/50 bg-ivory px-4 py-3 text-sm text-espresso">
-          {sendError}
-        </p>
-      )}
-      <Button type="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting ? 'Sending…' : 'Send enquiry'}
+      <Button type="submit" className="w-full">
+        Continue on WhatsApp
       </Button>
+      <p className="text-sm text-espresso/70">
+        WhatsApp opens with your message ready. You can check it before you send it.
+      </p>
     </form>
   );
 }

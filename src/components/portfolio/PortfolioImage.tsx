@@ -1,10 +1,9 @@
-import { portfolioImageUrl } from '@/lib/publicApi';
-import type { PortfolioItem } from '@/lib/types';
+import { portfolioImageUrl, type PortfolioItem } from '@/constants/portfolio';
 
 export function PortfolioImage({ item }: { item: PortfolioItem }) {
   return (
     <img
-      src={portfolioImageUrl(item.image_path, 'small')}
+      src={portfolioImageUrl(item, 'small')}
       alt={`${item.title}, ${item.category} makeup by Luxy Glam`}
       loading="lazy"
       decoding="async"

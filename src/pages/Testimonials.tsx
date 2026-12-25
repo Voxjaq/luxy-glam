@@ -1,16 +1,12 @@
 import { Container } from '@/components/shared/Container';
 import { Heading } from '@/components/shared/Heading';
 import { EmptyState } from '@/components/feedback/EmptyState';
-import { ErrorState } from '@/components/feedback/ErrorState';
-import { Skeleton } from '@/components/skeletons/Skeleton';
 import { TestimonialCard } from '@/components/testimonials/TestimonialCard';
-import { useAsync } from '@/hooks/useAsync';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { getTestimonials } from '@/lib/publicApi';
+import { TESTIMONIALS } from '@/constants/testimonials';
 
 export default function Testimonials() {
   usePageTitle('Testimonials');
-  const { data, loading, error, reload } = useAsync(getTestimonials);
 
   return (
     <main className="bg-ivory pb-24 pt-12 lg:pt-20">
@@ -23,17 +19,10 @@ export default function Testimonials() {
         </div>
 
         <div className="mt-14">
-          {loading ? (
+          {TESTIMONIALS.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2">
-              <Skeleton className="h-56" />
-              <Skeleton className="h-56" />
-            </div>
-          ) : error ? (
-            <ErrorState onRetry={reload} className="mx-auto max-w-lg" />
-          ) : data?.length ? (
-            <div className="grid gap-6 md:grid-cols-2">
-              {data.map((t) => (
-                <TestimonialCard key={t.id} testimonial={t} />
+              {TESTIMONIALS.map((t, i) => (
+                <TestimonialCard key={i} testimonial={t} />
               ))}
             </div>
           ) : (

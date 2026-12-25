@@ -28,8 +28,8 @@ export default function Contact() {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <Heading level={1}>Tell us about your moment</Heading>
             <p className="mt-6 max-w-md text-lg text-espresso/80">
-              Send a few details about your occasion and we will be in touch
-              shortly to talk through the look and the date.
+              Send a few details about your occasion on WhatsApp and we will
+              talk through the look and the date.
             </p>
             <p className="mt-4 max-w-md text-espresso/70">
               An enquiry is not a booking. Every appointment is confirmed with you
